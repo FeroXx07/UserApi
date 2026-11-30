@@ -33,8 +33,11 @@ GET http://localhost:9000/users/:id : Returns all users with id path variable.
 - Backend: Java, Springboot
 
 ## 🚀 Instal·lació i Execució
+
+Utilitzar maven wrapper `./mvnw` si maven `mvn` no està instalat.
+
 1. Clonar el repositori: `git clone https://github.com/FeroXx07/UserApi.git`
-2. Compilar l'aplicació, utilitzar maven wrapper `./mvnw` si maven no està install.
+2. Compilar l'aplicació:
    1. `mvn clean package`
 3. Execució de l'aplicació: 
    1. Maven: `mvn spring-boot:run`
