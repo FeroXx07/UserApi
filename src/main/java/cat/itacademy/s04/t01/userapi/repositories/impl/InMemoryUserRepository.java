@@ -10,7 +10,7 @@ import java.util.*;
 @Repository
 public class InMemoryUserRepository implements UserRepository {
 
-    List<User> data;
+    private final List<User> data;
 
     public InMemoryUserRepository() {
         data = new ArrayList<>();
@@ -24,7 +24,7 @@ public class InMemoryUserRepository implements UserRepository {
 
     @Override
     public List<User> findAll() {
-        return Collections.unmodifiableList(data);
+        return List.copyOf(data);
     }
 
     @Override
