@@ -116,24 +116,11 @@ public class UserServiceTest {
         given(userRepository.findById(id))
                 .willReturn(Optional.empty());
 
-        Throwable thrown = catchThrowable(() -> userService.getWithId(id.toString()));
+        Throwable thrown = catchThrowable(() -> userService.getWithId(id));
 
         then(thrown)
                 .isInstanceOf(ResourceNotFound.class)
                 .hasMessageContaining("User not found with id:");
-    }
-    @Test
-    void getUserById_ShouldThrowInvalidId() {
-        String emptyId = "";
-        Throwable thrownEmpty = catchThrowable(() -> userService.getWithId(emptyId));
-        then(thrownEmpty)
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("cannot be null or empty");
-
-        String invalidId = "ASDASD-ASDASD-123123-343";
-        Throwable thrownInvalid = catchThrowable(() -> userService.getWithId(invalidId));
-        then(thrownInvalid)
-                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test

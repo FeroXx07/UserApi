@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -65,10 +66,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponse getWithId(String id) {
-        validateStrNotEmpty(id, "id");
-
-        Optional<User> user = repository.findById(UUID_Utility.fromString(id));
+    public UserResponse getWithId(UUID id) {
+        Optional<User> user = repository.findById(id);
 
         if (user.isEmpty()) {
             throw new ResourceNotFound("User not found with id: " + id);

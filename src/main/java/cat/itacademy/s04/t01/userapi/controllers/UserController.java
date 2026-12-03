@@ -1,19 +1,13 @@
 package cat.itacademy.s04.t01.userapi.controllers;
 
-import cat.itacademy.s04.t01.userapi.error_handling.exceptions.ResourceNotFound;
-import cat.itacademy.s04.t01.userapi.mappers.UserMapper;
 import cat.itacademy.s04.t01.userapi.dto.request.UserCreateRequest;
 import cat.itacademy.s04.t01.userapi.dto.response.UserResponse;
-import cat.itacademy.s04.t01.userapi.entities.User;
 import cat.itacademy.s04.t01.userapi.services.UserService;
-import cat.itacademy.s04.t01.userapi.utility.UUID_Utility;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -46,7 +40,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> get(@PathVariable String id) {
+    public ResponseEntity<UserResponse> get(@PathVariable UUID id) {
         return ResponseEntity.ok(userService.getWithId(id));
     }
 }
