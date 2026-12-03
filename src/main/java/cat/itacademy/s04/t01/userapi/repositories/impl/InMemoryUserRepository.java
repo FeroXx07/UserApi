@@ -39,7 +39,7 @@ public class InMemoryUserRepository implements UserRepository {
     public List<User> searchByName(String name) {
         return data
                 .stream()
-                .filter(u -> u.getName().equalsIgnoreCase(name))
+                .filter(u -> u.getName().toLowerCase(Locale.ROOT).contains(name.toLowerCase(Locale.ROOT)))
                 .toList();
     }
 

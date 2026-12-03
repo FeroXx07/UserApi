@@ -94,9 +94,9 @@ public class UserIntegrationTest {
     @Test
     @Description("Afegeix dos usuaris amb POST. Fa GET /users?name=jo i comprova que només torni els que contenen \"jo\"")
     void givenExistingUsers_WhenGetUserWithQueryName_thenReturnUsersFiltered() throws Exception {
-        UserResponse userJon = extractResponse(performPost("Jo", "jon@exampl.com"), UserResponse.class);
+        UserResponse userJon = extractResponse(performPost("Jon", "jon@exampl.com"), UserResponse.class);
         UserResponse userPostResponse = extractResponse(performPost("Nin", "andreu.nin@example.com"), UserResponse.class);
-        UserResponse userJordan = extractResponse(performPost("Jo", "jordan@exampl.com"), UserResponse.class);
+        UserResponse userJordan = extractResponse(performPost("Jordan", "jordan@exampl.com"), UserResponse.class);
 
         ResultActions getUsersResultAction = mockMvc
                 .perform(get("/users?name=jo"))
