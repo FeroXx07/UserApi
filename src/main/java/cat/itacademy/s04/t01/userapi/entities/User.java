@@ -4,24 +4,25 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
 import java.util.UUID;
 
-@Data
+@Getter
+@RequiredArgsConstructor
 public class User {
 
     @NotNull
     private UUID id = UUID.randomUUID();
 
+    @NonNull
     @NotBlank
     private String name;
 
+    @NonNull
     @Email
     @NotBlank
     private String email;
-
-    public User(String name, String email) {
-        this.name = name;
-        this.email = email;
-    }
 }
