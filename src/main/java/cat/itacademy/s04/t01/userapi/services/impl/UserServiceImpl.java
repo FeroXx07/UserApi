@@ -67,13 +67,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse getWithId(UUID id) {
-        Optional<User> user = repository.findById(id);
-
-        if (user.isEmpty()) {
-            throw new ResourceNotFound("User not found with id: " + id);
-        }
-
-        return userMapper.toResponse(user.get());
+        return userMapper.toResponse(repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFound("User not found with id: " + id)));
     }
 
     private void validateStrNotEmpty(String str, String name) {
